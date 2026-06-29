@@ -1,0 +1,215 @@
+<PopOutLabel@Label>:
+#    canvas.before:
+#        Color:
+#            rgba: 0.6,0.6,0.6,0.5
+#        Rectangle:
+#            pos: self.pos
+#            size: self.size
+
+
+
+<CalibrationUI@GridLayout>:
+    cols:2
+    padding: [0,10]
+    Label:
+        text: 'Field'
+        bold: True
+    Label:
+        text: 'Value'
+        bold: True
+
+
+    Label:
+        text: 'Camera ID'
+    TextInput:
+        id: camID
+        hint_text: '0'
+        multiline: False
+    PopOutLabel:
+        text: 'Camera Position'
+    PopOutLabel:
+
+    Label:
+        text: 'x coordinate'
+    TextInput:
+        id: camX
+        hint_text: ''
+        multiline: False
+    Label:
+        text: 'y coordinate'
+    TextInput:
+        id: camY
+        hint_text: ''
+        multiline: False
+    Label:
+        text: 'z coordinate'
+    TextInput:
+        id: camZ
+        hint_text: ''
+        multiline: False
+    
+    PopOutLabel:
+        text: 'Camera Orientation'
+    PopOutLabel:
+    Label:
+        text: 'Heading'
+    TextInput:
+        id: camH
+        hint_text: ''
+        multiline: False
+    Label:
+        
+        text: 'Pitch'
+    TextInput:
+        id: camP
+        hint_text: ''
+        multiline: False
+    Label:
+        text: 'Rotation'
+    TextInput:
+        id: camR
+        hint_text: ''
+        multiline: False
+    
+    PopOutLabel:
+        text: 'Camera Parameters (Intrinsic)'
+    PopOutLabel:
+    Label:
+        text: 'fx'
+    TextInput:
+        id: camFx
+        hint_text: ''
+        multiline: False
+    Label:
+        text: 'fy'
+    TextInput:
+        id: camFy
+        hint_text: ''
+        multiline: False
+    Label:
+        text: 'xo'
+    TextInput:
+        id: camXo
+        hint_text: ''
+        multiline: False
+    Label:
+        text: 'yo'
+    TextInput:
+        id: camYo
+        hint_text: ''
+        multiline: False
+    Widget:
+    Widget:
+    
+    BoxLayout:
+        Button:
+            text: 'Apply'
+            on_press: app.place_camera()
+        Button:
+            
+            text: 'Load'
+            on_press: app.setFields()
+
+     
+    
+    BoxLayout:
+        
+        Button:
+            text:'Save'
+            on_press: app.save_camera_config()
+
+        Button:
+            id: calCancelBtn
+            text:'Cancel'
+            on_press: app.root.switch_to(app.root.tab_list[1])
+
+    
+<ZED2Mesh@BoxLayout>:
+    orientation:'vertical'
+    Label:
+        text: 'Camera Tracking'
+    ToggleButton:
+        text: 'Enabled'
+        group: 'Camera Tracking'
+        on_press: app.panda_app_kv.start_zed_cam_control()
+    ToggleButton:
+        text: 'Disabled'
+        group: 'Camera Tracking'
+        state: 'down'
+        on_press: app.panda_app_kv.start_orbital_cam_control()
+
+    Label:
+        text:'3D Mesh Generator'
+    Button:
+        text: 'Dedicated Mesh Generator'
+        on_press: app.panda_app_kv.start_spatial_mapping();self.state = 'normal'
+        always_release: True
+    Button:
+        text: 'Continous Mesh Generator'
+
+<NavigationBar@FloatLayout>:
+    
+
+    GridLayout:
+
+        rows:2
+        size_hint:0.1,0.1
+        pos_hint: {'bottom':0.8,'right':1}
+        Button:
+            text:'+'
+            on_press: app.panda_app_kv.zoomIntoOrigin(-15)
+        Button:
+            text:'-'
+            on_press: app.panda_app_kv.zoomIntoOrigin(15)
+<MainUI>:
+    id: 'MainUI'
+    do_default_tab: False
+    background_color : (0, 0, 0, 0)
+    tab_pos: 'right_top'
+
+    TabbedPanelItem:
+        text: '3D View'
+        on_press: app.panda_app_kv.start_orbital_cam_control()
+
+        NavigationBar:
+
+        
+    TabbedPanelItem:
+        text: 'Calibration'
+        FloatLayout:
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_x:0.5
+                pos_hint: {'x':0.5}
+                spacing: 10
+                canvas.before:
+                    Color:
+                        rgba: 0.1,0.1,0.1,0.5
+                    Rectangle:
+                        size:self.size
+                        pos: self.pos
+                    
+                PopOutLabel:
+                    size_hint_y: 0.1
+                    #size_hint_y: None
+
+                    text: 'Enter Camera Calibration Config'
+                    # size: self.texture_size
+                    pos_hint:{'center_x':0.5}
+                
+                CalibrationUI:
+                    id: calGrid
+    TabbedPanelItem:
+        text: 'ZED 2'
+        FloatLayout:
+            ZED2Mesh:
+                pos_hint: {'x':0.5}
+                size_hint_y:0.8
+                size_hint_x:0.5
+
+                canvas.before:
+                    Color:
+                        rgba: 0.1,0.1,0.1,0.5
+                    Rectangle:
+                        size:self.size
+                        pos: self.pos

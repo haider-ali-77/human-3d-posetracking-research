@@ -1,0 +1,47 @@
+# Blender MTL File: 'shoe.blend'
+# Material Count: 3
+
+newmtl blinn1SG.003
+Kd 0.6600 0.6300 0.5900
+Ks 1.0000 1.0000 1.0000
+Tr 1.0000
+d 0.0000
+Tf 1.0000 1.0000 1.0000
+Pr 0.0000
+Pm 0.0000
+Pc 0.0000
+Pcr 0.0000
+Ni 1.5200
+Ke 0.0000 0.0000 0.0000
+illum 2
+
+newmtl lambert2SG.003
+Kd 0.6600 0.6300 0.5900
+Ks 1.0000 1.0000 1.0000
+Tr 1.0000
+d 0.0000
+Tf 1.0000 1.0000 1.0000
+Pr 0.0000
+Pm 0.0000
+Pc 0.0000
+Pcr 0.0000
+Ni 1.5200
+Ke 0.0000 0.0000 0.0000
+illum 2
+map_Kd converse.jpg
+map_Bump converse_bump.jpg
+
+newmtl lambert3SG.003
+Kd 0.6600 0.6300 0.5900
+Ks 1.0000 1.0000 1.0000
+Tr 1.0000
+d 0.0000
+Tf 1.0000 1.0000 1.0000
+Pr 0.0000
+Pm 0.0000
+Pc 0.0000
+Pcr 0.0000
+Ni 1.5200
+Ke 0.0000 0.0000 0.0000
+illum 2
+map_Kd laces.jpg
