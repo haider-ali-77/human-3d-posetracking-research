@@ -1,0 +1,154 @@
+<calibrationUI>:
+    
+    GridLayout:
+        
+        size_hint : (1,0.8)
+
+        cols: 1
+
+        id : cal_grid
+        spacing: 30
+        
+
+            
+        
+
+
+        Label:
+            id: cam_id_lbl
+            text: 'Camera ID'
+            size_hint_y: None
+            size: self.texture_size
+                
+        TextInput:
+            hint_text: '0'
+            multiline: False
+            pos_hint:{'center_y':0.5}
+            size_hint_y: None
+            height: self.minimum_height
+
+
+
+        Label:
+            text: 'Camera Postion'
+            size_hint_y: None
+            # size: self.texture_size
+            # pos_hint : {'center_y':0.5}
+        
+        StackLayout:
+            orientation: 'tb-lr'
+            size_hint_y: None
+            
+
+            TextInput:
+                id: camX
+                hint_text: 'x coordinate '+str(app.getcamPos()[0])
+                multiline: False
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+            TextInput:
+                id: camY
+                multiline: False
+                hint_text: 'y coordinate'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+            TextInput:
+                id: camZ
+                multiline: False
+                hint_text: 'z coordinate'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+
+
+        Label:
+            size_hint_y: None
+            text: 'Orientation in Degrees'
+        StackLayout:
+            id: orientation_input_box
+            orientation: 'tb-lr'
+            size_hint_y: None
+
+            
+            # orientation:'vertical'
+            TextInput:
+                id: camH
+                multiline: False
+                hint_text: 'Heading'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+            TextInput:
+                id: camP
+                multiline: False
+                hint_text: 'Pitch'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+            TextInput:
+                id: camR
+                multiline: False
+                hint_text: 'Rotation'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+
+        Label:
+            size_hint_y: None
+            # size_hint_x: None
+            # size: self.texture_size
+            text:'Camera Intrinsic Parameters'
+            pos_hint:{'center_y':0.5}
+
+        StackLayout:
+            id: intrinsic_input_box
+            orientation: 'tb-lr'
+            size_hint_y: None
+            width: self.minimum_width
+            height: cam_id_lbl.height*8
+            TextInput:
+
+                id: camFx
+
+                multiline: False
+                hint_text: 'fx'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+            TextInput:
+                id: camFy
+                multiline: False
+                hint_text: 'fy'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+            TextInput:
+                id:camXo
+                multiline: False
+                hint_text: 'xo Principal Point Offset'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height           
+            TextInput:
+                id:camYo
+                multiline: False
+                hint_text: 'yo Principal Point Offset'
+                pos_hint:{'center_y':0.5}
+                size_hint_y: None
+                height: self.minimum_height
+        
+        # FloatLayout:
+        #     size_hint_y: None
+        #     height: orientation_box.height
+    BoxLayout:
+        pos_hint:{'right':1,'y':0.}
+        size_hint_x: 0.2
+        size_hint_y: 0.05
+        spacing: 10
+        Button:
+            
+            text: 'Add'
+            on_press: app.add_camera(x=camX.text,y=camY.text,z=camZ.text,h=camH.text,p=camP.text,r=camR.text,fx=camFx.text,fy=camFy.text,xo=camXo.text,yo=camYo.text)
+

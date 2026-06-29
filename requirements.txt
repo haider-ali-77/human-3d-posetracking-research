@@ -1,0 +1,15 @@
+pyrender~=0.1.45
+trimesh~=3.9.11
+panda3d~=1.10.9
+panda3d-gltf~=0.12
+DirectGuiExtension
+panda3d-kivy~=0.3.0
+cython
+opencv-python
+pyopengl
+PySimpleGUI
+
+flake8
+black
+pylint
+pre-commit
