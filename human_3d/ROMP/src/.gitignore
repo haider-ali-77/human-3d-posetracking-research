@@ -1,0 +1,5 @@
+*.png
+filter_plot/
+plots/
+*_smooth/
+graphs_results/
